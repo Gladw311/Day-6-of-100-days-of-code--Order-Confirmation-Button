@@ -1,0 +1,212 @@
+<style>
+        :root {
+            --primary: #275efe;
+            --primary-light: #7699ff;
+            --dark: #1C212E;
+            --grey: #f2f5f7;
+            --box-color: #e7b57d;
+            --success-color: #1fc11b;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        .order-btn {
+            appearance: none;
+            border: none;
+            background: var(--dark);
+            color: #fff;
+            width: 240px;
+            height: 60px;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .order-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Text States */
+        .order-btn span {
+            display: block;
+            position: relative;
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .order-btn .success {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            left: 0;
+            transform: translateY(50px);
+            opacity: 0;
+            color: var(--success-color);
+        }
+
+        /* The Box */
+        .box {
+            width: 14px;
+            height: 14px;
+            background: var(--box-color);
+            position: absolute;
+            left: 75px;
+            bottom: 80px; 
+            z-index: 5;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+        }
+
+        /* Truck Container & Animation */
+        .truck-container {
+            position: absolute;
+            width: 50px;
+            height: 30px;
+            left: 20px;
+            bottom: 15px;
+            transform: translateX(-120px);
+            transition: transform 0.6s ease-out;
+            z-index: 4;
+        }
+
+        .truck {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .truck .back {
+            width: 30px;
+            height: 22px;
+            background: var(--grey);
+            border-radius: 2px;
+            position: absolute;
+            bottom: 4px;
+        }
+
+        .truck .front {
+            width: 15px;
+            height: 15px;
+            background: var(--grey);
+            position: absolute;
+            bottom: 4px;
+            left: 30px;
+            border-radius: 2px 8px 2px 2px;
+        }
+
+        /* Headlight Beam */
+        .truck .front::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            right: -35px;
+            width: 40px;
+            height: 12px;
+            background: rgba(255, 255, 150, 0.25);
+            filter: blur(6px);
+            clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Wheels */
+        .truck::before, .truck::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .truck::before { left: 5px; }
+        .truck::after { left: 32px; }
+
+        /* Road Lines */
+        .lines {
+            position: absolute;
+            height: 2px;
+            width: 25px;
+            background: #fff;
+            bottom: 12px;
+            left: 30%;
+            opacity: 0;
+            box-shadow: 50px 0 #fff, 100px 0 #fff;
+        }
+
+        /* --- Animation Triggers --- */
+
+        /* 1. Slide In Truck & Text Out */
+        .order-btn.animate .default {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+
+        .order-btn.animate .truck-container {
+            transform: translateX(0);
+        }
+
+        /* 2. Drop the Box */
+        .order-btn.animate .box {
+            opacity: 1;
+            bottom: 20px;
+            transition-delay: 0.7s;
+        }
+
+        /* 3. Start Engine (Vibration, Light, Road) */
+        .order-btn.running .truck {
+            animation: vibrate 0.12s linear infinite;
+        }
+
+        .order-btn.running .truck .front::after {
+            opacity: 1;
+        }
+
+        .order-btn.running .lines {
+            opacity: 0.4;
+            animation: road 0.5s linear infinite;
+        }
+
+        /* 4. Drive Off */
+        .order-btn.done .truck-container {
+            transform: translateX(260px);
+            transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+
+        .order-btn.done .box {
+            transform: translateX(260px);
+            transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+
+        .order-btn.done .success {
+            opacity: 1;
+            transform: translateY(-50%);
+            transition-delay: 0.6s;
+        }
+
+        /* Keyframes */
+        @keyframes vibrate {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-1.5px) rotate(0.5deg); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes road {
+            from { transform: translateX(120px); }
+            to { transform: translateX(-120px); }
+        }
+    </style>

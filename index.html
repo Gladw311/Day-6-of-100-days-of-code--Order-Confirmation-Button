@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Truck Order Button</title>
+    <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Truck Order Button</title>
+</head>
+<body>
+
+    <button class="order-btn" id="orderBtn">
+        <span class="default">Complete Order</span>
+        <span class="success">Order Shipped!</span>
+        <div class="box"></div>
+        <div class="truck-container">
+            <div class="truck">
+                <div class="back"></div>
+                <div class="front"></div>
+            </div>
+        </div>
+        <div class="lines"></div>
+    </button>
+
+    <script>
+        const btn = document.getElementById('orderBtn');
+
+        btn.addEventListener('click', () => {
+            if (btn.classList.contains('animate')) return;
+
+            // Step 1: Truck slides in
+            btn.classList.add('animate');
+
+            // Step 2: Start engine and road lines after box drops
+            setTimeout(() => {
+                btn.classList.add('running');
+            }, 1200);
+
+            // Step 3: Drive off
+            setTimeout(() => {
+                btn.classList.remove('running');
+                btn.classList.add('done');
+            }, 3000);
+
+            // Optional: Reset button after animation
+            setTimeout(() => {
+                btn.classList.remove('animate', 'done');
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
